@@ -41,7 +41,7 @@ A university-exclusive social platform that helps students build romantic relati
 - Validate product decisions through a small campus pilot.
 
 ## Development Roadmap
-- [ ] Project foundation
+- [x] Project foundation
 - [ ] Database schema
 - [ ] University email authentication
 - [ ] Profile and onboarding
@@ -54,10 +54,11 @@ A university-exclusive social platform that helps students build romantic relati
 - [ ] Public launch
 
 ## Current State
-- GitHub repository created.
-- AGENTS.md added.
-- Application implementation has not started.
-- Next task: initialize the Next.js project.
+- The foundation is in place with Next.js App Router, TypeScript, Tailwind CSS, ESLint, npm, `src/`, and the `@/*` alias. The Turkish landing page is available at `/`, setup is in `README.md`, and Git ignores `.env*` files.
+- `npm run dev` served `/` with HTTP 200 on loopback. The landing page and its Tailwind stylesheet were verified over HTTP. Lint, type checking, and the production build passed.
+- The managed sandbox denied loopback binding. An approved local run verified Turbopack in development, and the production build script uses webpack because Turbopack's build worker could not bind a port here. `next dev` appended a generated section to `AGENTS.md` during verification. The original file was restored afterward.
+- npm warns that ESLint 9 is no longer supported. The current Next.js lint configuration pulls in plugins whose peer dependencies cap ESLint support at 9.
+- Next phase: review the database architecture.
 
 ## Pending Decisions
 - Exact university email verification rules.
