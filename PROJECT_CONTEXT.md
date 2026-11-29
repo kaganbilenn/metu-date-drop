@@ -1,0 +1,68 @@
+# METU Date Drop — Project Context
+
+## Product Vision
+A university-exclusive social platform that helps students build romantic relationships and friendships through weekly matching. Launch at METU first and expand to other universities later.
+
+## Core MVP Features
+- University email verification.
+- Student profiles with photos, department, interests, hobbies, and bio.
+- Weekly opt-in romantic matching (Date Drop).
+- Independent friendship matching (Friend Drop).
+- Preference-based compatibility algorithm.
+- Weekly match reveal and mutual acceptance.
+- Contact information revealed only after mutual acceptance.
+- User blocking, reporting, and moderation.
+- Basic admin dashboard.
+
+## Technology Stack
+- Frontend: Next.js (App Router), TypeScript, Tailwind CSS.
+- Backend: Next.js server-side functionality.
+- Database: PostgreSQL via Supabase.
+- Authentication: Supabase Auth.
+- Storage: Supabase private storage.
+- Deployment: Vercel.
+- Version control: GitHub.
+- Package manager: npm.
+
+## Architecture
+- Start with a modular monolith.
+- Support multiple universities from the beginning.
+- Isolate university-specific users and matching pools.
+- Keep matching logic independent from the UI.
+- Use server-side authorization and database access policies.
+- Avoid microservices and unnecessary infrastructure during MVP.
+
+## Product Principles
+- Privacy and safety by design.
+- Simple, mobile-first user experience.
+- No endless swiping.
+- Prioritize meaningful connections over engagement metrics.
+- No in-app messaging required for MVP.
+- Validate product decisions through a small campus pilot.
+
+## Development Roadmap
+- [ ] Project foundation
+- [ ] Database schema
+- [ ] University email authentication
+- [ ] Profile and onboarding
+- [ ] User dashboard
+- [ ] Matching engine
+- [ ] Date Drop and Friend Drop flows
+- [ ] Safety and moderation
+- [ ] Admin dashboard
+- [ ] Closed beta
+- [ ] Public launch
+
+## Current State
+- GitHub repository created.
+- AGENTS.md added.
+- Application implementation has not started.
+- Next task: initialize the Next.js project.
+
+## Pending Decisions
+- Exact university email verification rules.
+- Age eligibility and legal requirements.
+- Matching criteria and scoring weights.
+- Weekly drop schedule.
+- Visual identity and branding.
+- KVKK compliance and data retention policies.
