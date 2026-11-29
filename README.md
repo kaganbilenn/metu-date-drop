@@ -1,1 +1,1 @@
-# metu_date_drop
+# metu-date-drop
