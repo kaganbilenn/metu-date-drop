@@ -3,7 +3,7 @@ import { createAuthClient } from "@/lib/supabase/auth";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  if (request.nextUrl.pathname.startsWith("/onboarding")) {
+  if (["/onboarding", "/profile", "/dashboard"].includes(request.nextUrl.pathname)) {
     const auth = createAuthClient({
       getAll: () => request.cookies.getAll(),
       setAll: (updates, headers) => {
@@ -28,4 +28,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/login", "/verify", "/onboarding/:path*"] };
+export const config = { matcher: ["/login", "/verify", "/onboarding", "/profile", "/dashboard"] };

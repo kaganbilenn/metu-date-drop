@@ -23,6 +23,8 @@ For integration tests, build and run the production server locally on port 3210,
 
 Keep hosted Auth signups disabled and enrollment rules closed until eligibility, age, and legal requirements are approved. The Auth hook checks the exact university domain and configured local-part pattern. The database provisions a membership atomically on first email confirmation and preserves prior status on repeat confirmation. The local seed and local Auth configuration are for development. Student email transfers are disabled pending a reviewed re-verification flow.
 
+After signing in, use `/onboarding`, `/profile`, and `/dashboard`. Apply the local seed to make the provisional pilot options available. See [onboarding settings](DATABASE_ARCHITECTURE.md#onboarding-settings) for configuration releases and media cleanup. Run `node --env-file=.env.local supabase/integration/profile.mjs` against the local production build on port 3210 for the profile HTTP suite.
+
 ## Checks
 
 ```sh

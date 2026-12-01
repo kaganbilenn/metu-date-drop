@@ -164,7 +164,7 @@ try {
   const protectedPage = await guest.request("/onboarding");
   assert.equal(protectedPage.status, 200);
   assert.match(protectedPage.headers.get("cache-control") ?? "", /no-store/);
-  assert.match(await protectedPage.text(), /Öğrenci hesabın doğrulandı/);
+  assert.match(await protectedPage.text(), /Profilini oluştur/);
   guest.expireAccessCookie(session);
   const refreshedPage = await guest.request("/onboarding");
   assert.equal(refreshedPage.status, 200);

@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+@theme {
+  --color-profile-accent: #8c2638;
+  --color-profile-accent-hover: #702031;
+  --color-profile-surface: #f7f4f2;
+  --color-profile-border: #dfd7d4;
+  --color-profile-muted: #615956;
+  --radius-profile: 1.125rem;
+}
+
+@layer components {
+  .profile-panel {
+    @apply rounded-profile border border-profile-border bg-white p-5 sm:p-8;
+  }
+
+  .profile-button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-profile-border px-4 py-2 text-sm font-semibold transition hover:bg-profile-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-profile-accent disabled:opacity-50;
+  }
+
+  .profile-primary {
+    @apply border-profile-accent bg-profile-accent text-white hover:bg-profile-accent-hover;
+  }
+
+  .profile-field {
+    @apply w-full rounded-lg border border-profile-border bg-white px-3 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-profile-accent;
+  }
+}

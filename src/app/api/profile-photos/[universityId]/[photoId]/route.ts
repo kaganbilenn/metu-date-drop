@@ -1,10 +1,12 @@
+import { photoBucket, uuidPattern } from "@/lib/profile/photo-limits";
+import { createRequestAuthClient } from "@/lib/supabase/server";
+
 export const dynamic = "force-dynamic";
 
-const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]);
 const privateHeaders = {
   "Cache-Control": "private, no-store",
-  "Vary": "Authorization",
+  "Vary": "Authorization, Cookie",
   "X-Content-Type-Options": "nosniff",
 };
 
@@ -17,12 +19,12 @@ export async function GET(
   { params }: { params: Promise<{ universityId: string; photoId: string }> },
 ) {
   const authorization = request.headers.get("authorization");
-  if (!authorization || !/^Bearer [^\s,]+$/i.test(authorization)) {
+  if (authorization && !/^Bearer [^\s,]+$/i.test(authorization)) {
     return empty(401);
   }
 
   const { universityId, photoId } = await params;
-  if (!uuid.test(universityId) || !uuid.test(photoId)) {
+  if (!uuidPattern.test(universityId) || !uuidPattern.test(photoId)) {
     return empty(404);
   }
 
@@ -35,29 +37,29 @@ export async function GET(
 
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(15000)]);
   try {
-    const access = await fetch(new URL("/rest/v1/rpc/authorize_profile_photo", url), {
-      method: "POST",
-      headers: { apikey: anonKey, authorization, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_university: universityId, p_object_key: photoId }),
-      cache: "no-store",
-      redirect: "error",
-      signal,
-    });
-    if (access.status === 401) {
-      return empty(401);
-    }
-    if (access.status === 403) {
-      return empty(404);
-    }
-    if (!access.ok) {
-      return empty(503);
-    }
-    if ((await access.json()) !== true) {
-      return empty(404);
+    const target = { p_university: universityId, p_object_key: photoId };
+    if (authorization) {
+      const access = await fetch(new URL("/rest/v1/rpc/authorize_profile_photo", url), {
+        method: "POST",
+        headers: { apikey: anonKey, authorization, "Content-Type": "application/json" },
+        body: JSON.stringify(target), cache: "no-store", redirect: "error", signal,
+      });
+      if (access.status === 401) return empty(401);
+      if (access.status === 403) return empty(404);
+      if (!access.ok) return empty(503);
+      if ((await access.json()) !== true) return empty(404);
+    } else {
+      const client = await createRequestAuthClient(true);
+      if (!client) return empty(503);
+      const { data: { user } } = await client.auth.getUser();
+      if (!user) return empty(401);
+      const { data, error } = await client.rpc("authorize_profile_photo", target);
+      if (error) return empty(503);
+      if (data !== true) return empty(404);
     }
 
     const photo = await fetch(
-      new URL(`/storage/v1/object/authenticated/profile-photos/${photoId.toLowerCase()}`, url),
+      new URL(`/storage/v1/object/authenticated/${photoBucket}/${photoId.toLowerCase()}`, url),
       {
         headers: { apikey: serviceKey, authorization: `Bearer ${serviceKey}` },
         cache: "no-store",
