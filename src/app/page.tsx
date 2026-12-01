@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="grid min-h-dvh place-items-center bg-stone-100 px-6 py-16 text-stone-950">
@@ -8,7 +10,9 @@ export default function Home() {
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-stone-700">
           ODTÜ öğrencileri için haftalık tanışma ve arkadaşlık eşleşmeleri.
         </p>
-        <p className="mt-8 text-sm font-semibold text-red-800">Yakında</p>
+        <Link href="/login" className="mt-8 inline-flex rounded-lg bg-red-800 px-5 py-3 font-semibold text-white hover:bg-red-900">
+          Üniversite e-postasıyla giriş yap
+        </Link>
       </div>
     </main>
   );

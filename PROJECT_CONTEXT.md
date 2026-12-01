@@ -43,7 +43,7 @@ A university-exclusive social platform that helps students build romantic relati
 ## Development Roadmap
 - [x] Project foundation
 - [x] Database schema
-- [ ] University email authentication
+- [x] University email authentication
 - [ ] Profile and onboarding
 - [ ] User dashboard
 - [ ] Matching engine
@@ -60,6 +60,7 @@ A university-exclusive social platform that helps students build romantic relati
 - npm warns that ESLint 9 is no longer supported. The current Next.js lint configuration pulls in plugins whose peer dependencies cap ESLint support at 9.
 - All three migrations and both SQL suites passed on the real local Supabase stack. The HTTP suite verified Auth Admin deletion, private Storage policies, and photo access revocation after a block, decline, expiration, and suspension. Lint, type checking, and the production build passed.
 - The private photo endpoint checks authorization on every bearer-authenticated request and streams uncached bytes. Client-side Storage signing is denied. A privileged signed URL created by the test survived blocking and was denied after object deletion. See the [database architecture](DATABASE_ARCHITECTURE.md) for the local test commands and legacy URL handling.
+- University OTP login, SSR sessions, and the protected onboarding placeholder are in place. The real local Supabase and Mailpit suites verified registration, Auth API eligibility enforcement, provisioning, session refresh and logout, and suspended and revoked membership handling. The provisional `e[0-9]{6}@metu.edu.tr` rule is enabled by the local seed only. Hosted enrollment stays closed pending eligibility, age, and legal decisions.
 
 ## Pending Decisions
 - Exact university email verification rules.

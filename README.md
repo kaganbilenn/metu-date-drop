@@ -1,6 +1,6 @@
 # METU Date Drop
 
-A campus social platform for METU students. This starter includes a landing page.
+A campus social platform for METU students.
 
 ## Local setup
 
@@ -11,7 +11,17 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The app requires no environment variables. Local `.env*` files are ignored by Git.
+Open [http://localhost:3000](http://localhost:3000) for the landing page. Authentication requires a local Supabase stack.
+
+## Local student authentication
+
+Start Supabase with `supabase start`. For an existing local database, restart the stack for the Auth config changes, run `supabase migration up --local`, and apply `supabase/seed.sql` to the local database if the pilot was never seeded.
+
+Copy `.env.example` to `.env.local` and fill in the local keys from `supabase status`. Keep the service-role key server-side. Run `npm run dev -- --hostname 127.0.0.1 --port 3210`, open [the login page](http://127.0.0.1:3210/login), and retrieve the code in [Mailpit](http://127.0.0.1:54324). The provisional local rule is `e` followed by six digits at `metu.edu.tr`. Auth applies a one-minute resend cooldown and a ten-minute code expiry.
+
+For integration tests, build and run the production server locally on port 3210, then run `node --env-file=.env.local supabase/integration/student-auth.mjs`. The script exercises the local Auth API, reads test codes from Mailpit, and removes its Auth fixtures afterward. The SQL suites in `supabase/tests` include enrollment closure and repeat provisioning checks.
+
+Keep hosted Auth signups disabled and enrollment rules closed until eligibility, age, and legal requirements are approved. The Auth hook checks the exact university domain and configured local-part pattern. The database provisions a membership atomically on first email confirmation and preserves prior status on repeat confirmation. The local seed and local Auth configuration are for development. Student email transfers are disabled pending a reviewed re-verification flow.
 
 ## Checks
 
