@@ -42,7 +42,7 @@ A university-exclusive social platform that helps students build romantic relati
 
 ## Development Roadmap
 - [x] Project foundation
-- [ ] Database schema
+- [x] Database schema
 - [ ] University email authentication
 - [ ] Profile and onboarding
 - [ ] User dashboard
@@ -58,8 +58,8 @@ A university-exclusive social platform that helps students build romantic relati
 - `npm run dev` served `/` with HTTP 200 on loopback. The landing page and its Tailwind stylesheet were verified over HTTP. Lint, type checking, and the production build passed.
 - The managed sandbox denied loopback binding. An approved local run verified Turbopack in development, and the production build script uses webpack because Turbopack's build worker could not bind a port here. `next dev` appended a generated section to `AGENTS.md` during verification. The original file was restored afterward.
 - npm warns that ESLint 9 is no longer supported. The current Next.js lint configuration pulls in plugins whose peer dependencies cap ESLint support at 9.
-- Initial Supabase migrations and SQL tests are in the working tree. They previously passed on PostgreSQL 17 with minimal Auth and Storage fixtures.
-- Real Supabase integration validation was blocked on December 1, 2026. Docker Desktop 4.99.0 failed to start its engine with `VZErrorDomain Code=1` during Rosetta installation. Installed Supabase CLI versions 3.4.0 and 2.122.1 rejected `start --runtime native`. The real migrations, SQL suites, Auth Admin, and Storage URL tests could not run. Lint, type checking, and the production build passed.
+- All three migrations and both SQL suites passed on the real local Supabase stack. The HTTP suite verified Auth Admin deletion, private Storage policies, and photo access revocation after a block, decline, expiration, and suspension. Lint, type checking, and the production build passed.
+- The private photo endpoint checks authorization on every bearer-authenticated request and streams uncached bytes. Client-side Storage signing is denied. A privileged signed URL created by the test survived blocking and was denied after object deletion. See the [database architecture](DATABASE_ARCHITECTURE.md) for the local test commands and legacy URL handling.
 
 ## Pending Decisions
 - Exact university email verification rules.
