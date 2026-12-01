@@ -151,6 +151,7 @@ try {
     week_of: new Date().toISOString().slice(0, 10),
     opens_at: new Date(closes - 60000).toISOString(), closes_at: new Date(closes).toISOString(),
     reveals_at: new Date(closes).toISOString(), max_matches_per_student: 3,
+    is_test: true, participation_requirements: [],
   };
   for (const [id, mode, acceptUntil, students] of [
     [p_cycle, "date", closes + 60000, [viewer, declining, suspended]],

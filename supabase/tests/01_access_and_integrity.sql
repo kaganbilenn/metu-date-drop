@@ -60,10 +60,11 @@ select public.set_student_membership(phase2_test.id(1), phase2_test.id(n), 'acti
 select public.set_student_membership(phase2_test.id(2), phase2_test.id(21), 'active');
 select public.set_university_moderator(phase2_test.id(1), phase2_test.id(22), true);
 insert into public.matching_cycles
-  (university_id, id, mode, week_of, opens_at, closes_at, reveals_at, accept_until, access_until, max_matches_per_student)
+  (university_id, id, mode, week_of, opens_at, closes_at, reveals_at, accept_until, access_until,
+    max_matches_per_student, is_test, participation_requirements)
 select phase2_test.id(1), phase2_test.id(n), mode::public.drop_mode, current_date - n * 7,
   now() - interval '2 hours', now() + closing, now() + reveal,
-  now() + interval '1 hour', now() + interval '2 hours', 1
+  now() + interval '1 hour', now() + interval '2 hours', 1, true, '{}'::text[]
 from (values
   (101, 'date', interval '-90 minutes', interval '-1 hour'),
   (102, 'friend', interval '-90 minutes', interval '-1 hour'),

@@ -25,6 +25,8 @@ Keep hosted Auth signups disabled and enrollment rules closed until eligibility,
 
 After signing in, use `/onboarding`, `/profile`, and `/dashboard`. Apply the local seed to make the provisional pilot options available. See [onboarding settings](DATABASE_ARCHITECTURE.md#onboarding-settings) for configuration releases and media cleanup. Run `node --env-file=.env.local supabase/integration/profile.mjs` against the local production build on port 3210 for the profile HTTP suite.
 
+The local seed also adds labeled Date Drop and Friend Drop demo cycles for the current study week. See [weekly Drop settings](DATABASE_ARCHITECTURE.md#weekly-drop-settings) for scheduling and eligibility. Run `node --env-file=.env.local supabase/integration/weekly-drops.mjs` against the local production build for participation tests.
+
 ## Checks
 
 ```sh

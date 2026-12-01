@@ -56,3 +56,16 @@ select u.id, 1, true,
 from public.universities u cross join catalog
 where u.slug = 'metu' and not exists (select from private.onboarding_configs c where c.university_id = u.id)
 on conflict (university_id, version) do nothing;
+
+-- Local demo cycles only. Seed once per study week and never overwrite an existing schedule.
+insert into public.matching_cycles (university_id, mode, week_of, opens_at, closes_at, reveals_at,
+  accept_until, access_until, max_matches_per_student, is_test, participation_requirements)
+select u.id, demo.mode::public.drop_mode, date_trunc('week', now() at time zone u.time_zone)::date,
+  now() + demo.opens, now() + demo.closes, now() + demo.reveals,
+  now() + demo.reveals + interval '1 day', now() + demo.reveals + interval '2 days', 1, true, '{}'::text[]
+from public.universities u cross join (values
+  ('date', interval '-1 hour', interval '1 day', interval '2 days'),
+  ('friend', interval '1 day', interval '2 days', interval '3 days')
+) demo(mode, opens, closes, reveals)
+where u.slug = 'metu'
+on conflict (university_id, mode, week_of) do nothing;

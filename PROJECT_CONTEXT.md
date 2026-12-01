@@ -45,7 +45,7 @@ A university-exclusive social platform that helps students build romantic relati
 - [x] Database schema
 - [x] University email authentication
 - [x] Profile and onboarding
-- [ ] User dashboard
+- [x] User dashboard
 - [ ] Matching engine
 - [ ] Date Drop and Friend Drop flows
 - [ ] Safety and moderation
@@ -61,8 +61,10 @@ A university-exclusive social platform that helps students build romantic relati
 - All three migrations and both SQL suites passed on the real local Supabase stack. The HTTP suite verified Auth Admin deletion, private Storage policies, and photo access revocation after a block, decline, expiration, and suspension. Lint, type checking, and the production build passed.
 - The private photo endpoint checks authorization on every bearer-authenticated request and streams uncached bytes. Client-side Storage signing is denied. A privileged signed URL created by the test survived blocking and was denied after object deletion. See the [database architecture](DATABASE_ARCHITECTURE.md) for the local test commands and legacy URL handling.
 - University OTP login and SSR sessions are in place. The real local Supabase and Mailpit suites verified registration, Auth API eligibility enforcement, provisioning, session refresh and logout, and suspended and revoked membership handling. The provisional `e[0-9]{6}@metu.edu.tr` rule is enabled by the local seed only. Hosted enrollment stays closed pending eligibility, age, and legal decisions.
-- Versioned campus onboarding, private drafts, profile editing and preview, and the protected dashboard placeholder are in place. The local pilot uses 1–4 photos, 3–10 interests, and an optional 300-character bio. Departments use free text pending a reviewed catalog. See [onboarding settings](DATABASE_ARCHITECTURE.md#onboarding-settings) for configuration and cleanup.
+- Versioned campus onboarding, private drafts, profile editing and preview are in place. The local pilot uses 1–4 photos, 3–10 interests, and an optional 300-character bio. Departments use free text pending a reviewed catalog. See [onboarding settings](DATABASE_ARCHITECTURE.md#onboarding-settings) for configuration and cleanup.
+- The protected dashboard displays independent Date Drop and Friend Drop cycles, database-backed countdowns, and profile completion. Joins are limited to labeled local test cycles with explicitly resolved test eligibility. Production participation remains closed pending reviewed criteria. See [weekly Drop settings](DATABASE_ARCHITECTURE.md#weekly-drop-settings).
 - Real local Supabase SQL and HTTP suites passed for configuration changes, draft isolation, profile publication, photo sanitization, concurrent upload limits, cleanup, and Auth and Storage regressions. A 390px Chromium smoke test verified navigation and client-side compression. Lint, type checking, and the production build passed.
+- Weekly Drop validation passed on real local Supabase. Five SQL suites, four HTTP suites, a 390px Chromium countdown check, lint, type checking, and the production build passed.
 
 ## Pending Decisions
 - Exact university email verification rules.

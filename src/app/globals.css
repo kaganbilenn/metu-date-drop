@@ -6,6 +6,10 @@
   --color-profile-surface: #f7f4f2;
   --color-profile-border: #dfd7d4;
   --color-profile-muted: #615956;
+  --color-drop-ink: #37304d;
+  --color-drop-surface: #f2eef8;
+  --color-drop-date: #8c2638;
+  --color-drop-friend: #41686b;
   --radius-profile: 1.125rem;
 }
 
